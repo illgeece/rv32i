@@ -1,23 +1,9 @@
 # rv32i-tlv
 
-A 5-stage pipelined **RV32I + Zicsr** processor core, written in TL-Verilog, verified by
-**instruction-by-instruction co-simulation against Spike**.
+A 5-stage pipelined RV32I + Zicsr processor core, written in TL-Verilog, verified with co simulation against Spike and a random instruction generator.
 
-```
-riscv-arch-test     68 passed,  0 failed, 24 skipped (not applicable to this ISA)
-directed tests       2 passed,  0 failed
-unaligned/trap fuzz 30 passed,  0 failed
-riscv-dv            64 passed,  0 failed
-coverage            47/47 instructions, 6/6 mandatory exception causes
-```
 
-Every number above is reproducible from a clean checkout in about five minutes. Coverage is
-**measured from execution traces**, not asserted — `verif/coverage.py` exits non-zero if any
-instruction or mandatory exception cause was never reached.
-
----
-
-## The core
+## Core
 
 Machine-mode only, no interrupts, no virtual memory. Written in
 [TL-Verilog](https://tl-x.org) and translated to SystemVerilog by SandPiper.
